@@ -1,7 +1,7 @@
 {
     "version": 1,
-    "updated": "2026-12-28",
-    "revision": 2026122802,
+    "updated": "2026-12-29",
+    "revision": 2026122901,
     "ports": [
         {
             "id": "vodka",
@@ -2084,6 +2084,47 @@
             "subdir": "miamivice",
             "launch": {},
             "note": "Abre o launcher do próprio MiamiVice."
+        },
+        {
+            "id": "suspect",
+            "name": "Suspect",
+            "repo": "DKSus17/Suspect",
+            "repoId": 1502722960,
+            "tagPrefix": "v",
+            "variants": {
+                "any": {
+                    "asset": "Suspect-Launcher.exe",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Suspect-Launcher.exe"
+            ],
+            "subdir": "suspect",
+            "launch": {
+                "envPrefixes": [
+                    "SUSPECT_"
+                ]
+            },
+            "note": "Abre o launcher do próprio Suspect: escolha a pasta do jogo e instale o motor em Library > Versions."
+        },
+        {
+            "id": "omega-vi",
+            "name": "Omega-VI",
+            "repo": "NitricAcidDev/Omega-VI",
+            "repoId": 1470470477,
+            "tagPrefix": "v",
+            "variants": {
+                "any": {
+                    "asset": "Launcher+Runner.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Omega Launcher.exe"
+            ],
+            "subdir": "omega-vi",
+            "note": "Abre o launcher do próprio Omega: escolha a pasta do jogo lá."
         },
         {
             "id": "darlinglucia",
