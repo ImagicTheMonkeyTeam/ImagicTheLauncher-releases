@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "revision": 2026121901,
+    "revision": 2026122901,
     "next": [],
     "items": [
         {
@@ -8,7 +8,15 @@
             "date": "2026-12-18",
             "title": "ImagicTheLauncher no ar",
             "text": "O ranking vem do PortWatch e cada port é baixado direto da release oficial do autor no GitHub. Nada fica hospedado aqui.",
-            "link": "https://portwatch-vi.xyz/"
+            "link": "https://portwatch-vi.xyz/",
+            "en": {
+                "title": "ImagicTheLauncher is live",
+                "text": "The ranking comes from PortWatch and each port is downloaded straight from the author's official release. Nothing is hosted here."
+            },
+            "es": {
+                "title": "ImagicTheLauncher ya está disponible",
+                "text": "El ranking viene de PortWatch y cada port se descarga directamente de la release oficial del autor. Aquí no se aloja nada."
+            }
         }
     ]
 }

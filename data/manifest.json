@@ -1,7 +1,7 @@
 {
     "version": 1,
     "updated": "2026-12-29",
-    "revision": 2026122901,
+    "revision": 2026122904,
     "ports": [
         {
             "id": "vodka",
@@ -76,7 +76,8 @@
                     ],
                     "source": "README.md L151"
                 }
-            ]
+            ],
+            "down": true
         },
         {
             "id": "vodka-rdna",
@@ -137,7 +138,8 @@
                     "help": "Perfil de console que o port imita. Series S pede menos da placa.",
                     "source": "README.md L135"
                 }
-            ]
+            ],
+            "down": true
         },
         {
             "id": "yotikz",
@@ -404,7 +406,309 @@
                     "help": "Só funciona com o HDR do Windows ligado.",
                     "source": "docs/environment-variables.md L99"
                 }
-            ]
+            ],
+            "prepare": {
+                "exe": "palmline.exe",
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "PALMLINE_PRELOAD": "1"
+                },
+                "progress": "none",
+                "duration": "alguns minutos."
+            },
+            "shaderCache": "%LOCALAPPDATA%\\palmline\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\data\\7952987A\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%PALMLINE_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\palmline\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "larp-more-better",
@@ -660,7 +964,17 @@
             "saves": [
                 "%KELVAROQ_DATA_DIR%\\7952987A",
                 "%LOCALAPPDATA%\\Kelvaroq\\data\\7952987A"
-            ]
+            ],
+            "prepare": {
+                "exe": "kelvaroq-cli.exe",
+                "args": [
+                    "warmup",
+                    "{gameExe}",
+                    "--json"
+                ],
+                "env": {},
+                "progress": "none"
+            }
         },
         {
             "id": "radeoncity",
@@ -899,7 +1213,338 @@
                     "help": "Só funciona com o HDR do Windows ligado.",
                     "source": "docs/environment-variables.md L98"
                 }
-            ]
+            ],
+            "prepare": {
+                "exe": "bin/clancy.exe",
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "CLANCY_PRELOAD": "1",
+                    "CLANCY_PRELOAD_WINDOW": "minimized"
+                },
+                "progress": "file",
+                "file": [
+                    "%CLANCY_DATA_DIR%\\logs\\prepare-progress.txt",
+                    "%LOCALAPPDATA%\\clancy\\data\\logs\\prepare-progress.txt"
+                ],
+                "duration": "cerca de 3 minutos numa RX 7800 XT; em alguns casos, bem mais."
+            },
+            "shaderCache": "%LOCALAPPDATA%\\clancy\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\data\\7952987A\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%CLANCY_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\clancy\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "right_stick_up",
+                        "label": "Câmera para cima",
+                        "default": "I",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_down",
+                        "label": "Câmera para baixo",
+                        "default": "K",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_left",
+                        "label": "Câmera para a esquerda",
+                        "default": "J",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_right",
+                        "label": "Câmera para a direita",
+                        "default": "L",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "port-gellhorn",
@@ -1028,7 +1673,142 @@
                     "help": "O console escolhido no menu F1 do jogo vale mais que este.",
                     "source": "docs/launcher.md L71"
                 }
-            ]
+            ],
+            "keys": {
+                "format": "darner",
+                "paths": [
+                    "%LOCALAPPDATA%\\victory\\bindings.ini"
+                ],
+                "note": "Vale com \"Mouse and keyboard\" ligado no menu F1 do port.",
+                "sensitivity": {
+                    "name": "Sensitivity",
+                    "default": 0.135,
+                    "min": 0.005,
+                    "max": 1.0
+                },
+                "actions": [
+                    {
+                        "id": "MoveUp",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveDown",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveLeft",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveRight",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RT",
+                        "label": "Atirar e acelerar (RT)",
+                        "default": "Mouse1",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LT",
+                        "label": "Mirar e frear (LT)",
+                        "default": "Mouse2",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "A",
+                        "label": "Botão A",
+                        "default": "Shift, Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "B",
+                        "label": "Botão B",
+                        "default": "R, Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "X",
+                        "label": "Botão X",
+                        "default": "Space",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Y",
+                        "label": "Botão Y",
+                        "default": "F",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LB",
+                        "label": "Botão LB",
+                        "default": "Tab",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RB",
+                        "label": "Botão RB",
+                        "default": "Q",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LS",
+                        "label": "Clique do analógico esquerdo",
+                        "default": "Ctrl",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RS",
+                        "label": "Clique do analógico direito",
+                        "default": "Mouse3",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "View",
+                        "label": "Botão View",
+                        "default": "V",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadUp",
+                        "label": "Direcional cima",
+                        "default": "Up",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadDown",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadLeft",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadRight",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "victoryx",
@@ -1067,7 +1847,311 @@
                 "%VICTORYX_DATA_DIR%\\7952987A",
                 "%LOCALAPPDATA%\\VictoryX\\game\\data\\7952987A",
                 "%LOCALAPPDATA%\\VictoryX\\data\\7952987A"
-            ]
+            ],
+            "prepare": {
+                "exe": "revive-runtime.exe",
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "VICTORYX_PRELOAD": "1",
+                    "VICTORYX_CACHE_DIR": "{localAppData}\\VictoryX\\game\\cache",
+                    "VICTORYX_DATA_DIR": "{localAppData}\\VictoryX\\game\\data"
+                },
+                "progress": "none",
+                "duration": "de 6 a 15 minutos na primeira vez."
+            },
+            "shaderCache": "%LOCALAPPDATA%\\VictoryX\\game\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%VICTORYX_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\VictoryX\\game\\data\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\VictoryX\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "victory-rx580",
@@ -1138,7 +2222,294 @@
             "saves": [
                 "%LEILA_DATA_DIR%\\7952987A",
                 "%LOCALAPPDATA%\\Leila\\data\\7952987A"
-            ]
+            ],
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%LEILA_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\Leila\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "sixmoon",
@@ -1174,7 +2545,177 @@
                 "%SIXMOON_DATA_DIR%\\7952987A",
                 "%SIXMOON_HOME%\\data\\7952987A",
                 "%LOCALAPPDATA%\\sixmoon\\data\\7952987A"
-            ]
+            ],
+            "prepare": {
+                "exe": "sixmoon.exe",
+                "args": [
+                    "play",
+                    "{gameExe}",
+                    "--preload-only"
+                ],
+                "env": {},
+                "progress": "none",
+                "duration": "de 15 a 20 minutos."
+            },
+            "keys": {
+                "format": "darner",
+                "paths": [
+                    "%LOCALAPPDATA%\\sixmoon\\bindings.ini"
+                ],
+                "note": "Vale com teclado e mouse ligados no port.",
+                "sensitivity": {
+                    "name": "Sensitivity",
+                    "default": 0.135,
+                    "min": 0.005,
+                    "max": 1.0
+                },
+                "actions": [
+                    {
+                        "id": "MoveUp",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveDown",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveLeft",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveRight",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookUp",
+                        "label": "Olhar para cima",
+                        "default": "I",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookDown",
+                        "label": "Olhar para baixo",
+                        "default": "K",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookLeft",
+                        "label": "Olhar para a esquerda",
+                        "default": "J",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookRight",
+                        "label": "Olhar para a direita",
+                        "default": "L",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RT",
+                        "label": "Atirar e acelerar (RT)",
+                        "default": "Mouse1",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LT",
+                        "label": "Mirar e frear (LT)",
+                        "default": "Mouse2",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "A",
+                        "label": "Botão A",
+                        "default": "Space, Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "B",
+                        "label": "Botão B",
+                        "default": "C, Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "X",
+                        "label": "Botão X",
+                        "default": "R",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Y",
+                        "label": "Botão Y",
+                        "default": "F, E",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LB",
+                        "label": "Botão LB",
+                        "default": "Tab",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RB",
+                        "label": "Botão RB",
+                        "default": "Q",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LS",
+                        "label": "Clique do analógico esquerdo",
+                        "default": "Shift",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RS",
+                        "label": "Clique do analógico direito",
+                        "default": "Mouse3, X",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc, P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "View",
+                        "label": "Botão View",
+                        "default": "M",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadUp",
+                        "label": "Direcional cima",
+                        "default": "Up",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadDown",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadLeft",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadRight",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "cnf",
@@ -1204,7 +2745,8 @@
                     "LARP_"
                 ]
             },
-            "modsDir": "mods"
+            "modsDir": "mods",
+            "down": true
         },
         {
             "id": "larp-amd",
@@ -1229,7 +2771,8 @@
                 "envPrefixes": [
                     "LARP_"
                 ]
-            }
+            },
+            "down": true
         },
         {
             "id": "eikkapine-s-amd-victory-build",
@@ -1245,7 +2788,8 @@
                     "required": true
                 }
             },
-            "subdir": "jaxe"
+            "subdir": "jaxe",
+            "down": true
         },
         {
             "id": "victory-bogdy",
@@ -1265,7 +2809,8 @@
                 "envPrefixes": [
                     "VICTORY_"
                 ]
-            }
+            },
+            "down": true
         },
         {
             "id": "darner",
@@ -1294,7 +2839,8 @@
                 "envPrefixes": [
                     "DARNER_"
                 ]
-            }
+            },
+            "down": true
         },
         {
             "id": "victory-nvidia",
@@ -1318,7 +2864,8 @@
                 "envPrefixes": [
                     "VICTORY_"
                 ]
-            }
+            },
+            "down": true
         },
         {
             "id": "razda4a-xen",
@@ -1330,7 +2877,8 @@
                     "asset": ".zip"
                 }
             },
-            "subdir": "razda4a-xen"
+            "subdir": "razda4a-xen",
+            "down": true
         },
         {
             "id": "kilo-nvidia",
@@ -1387,7 +2935,143 @@
                 "%VICTORY_DATA_DIR%\\7952987A",
                 "%VICTORY_HOME%\\data\\7952987A",
                 "%LOCALAPPDATA%\\victory\\data\\7952987A"
-            ]
+            ],
+            "shaderCache": "%LOCALAPPDATA%\\victory\\cache",
+            "keys": {
+                "format": "darner",
+                "paths": [
+                    "%LOCALAPPDATA%\\victory\\bindings.ini"
+                ],
+                "note": "Vale com \"Mouse and keyboard\" ligado no menu F1 do port.",
+                "sensitivity": {
+                    "name": "Sensitivity",
+                    "default": 0.135,
+                    "min": 0.005,
+                    "max": 1.0
+                },
+                "actions": [
+                    {
+                        "id": "MoveUp",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveDown",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveLeft",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveRight",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RT",
+                        "label": "Atirar e acelerar (RT)",
+                        "default": "Mouse1",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LT",
+                        "label": "Mirar e frear (LT)",
+                        "default": "Mouse2",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "A",
+                        "label": "Botão A",
+                        "default": "Shift, Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "B",
+                        "label": "Botão B",
+                        "default": "R, Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "X",
+                        "label": "Botão X",
+                        "default": "Space",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Y",
+                        "label": "Botão Y",
+                        "default": "F",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LB",
+                        "label": "Botão LB",
+                        "default": "Tab",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RB",
+                        "label": "Botão RB",
+                        "default": "Q",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LS",
+                        "label": "Clique do analógico esquerdo",
+                        "default": "Ctrl",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RS",
+                        "label": "Clique do analógico direito",
+                        "default": "Mouse3",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "View",
+                        "label": "Botão View",
+                        "default": "V",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadUp",
+                        "label": "Direcional cima",
+                        "default": "Up",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadDown",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadLeft",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadRight",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "vivid-8gb",
@@ -1412,7 +3096,22 @@
             "note": "Abre o launcher do próprio VIvid. Na primeira vez, escolha a pasta do jogo em Settings.",
             "saves": [
                 "{portDir}\\data\\7952987A"
-            ]
+            ],
+            "prepare": {
+                "exe": "bin/VIvid.exe",
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "LARP_PRELOAD": "1",
+                    "LARP_CACHE_DIR": "{portDir}\\cache"
+                },
+                "progress": "none",
+                "duration": "de 20 a 30 minutos numa preparação completa."
+            },
+            "shaderCache": "{portDir}\\cache"
         },
         {
             "id": "justcity",
@@ -1443,7 +3142,17 @@
             "saves": [
                 "%DARNER_HOME%\\data\\7952987A",
                 "%LOCALAPPDATA%\\JustCity\\data\\7952987A"
-            ]
+            ],
+            "prepare": {
+                "exe": "JustCity.exe",
+                "args": [
+                    "play",
+                    "{gameExe}",
+                    "--preload"
+                ],
+                "env": {},
+                "progress": "none"
+            }
         },
         {
             "id": "flint-vi",
@@ -1521,7 +3230,8 @@
                     "VICTORY_"
                 ]
             },
-            "note": "Abre o launcher do próprio Lator. Escolha a pasta do jogo nele e use PRE-COMPILE antes da primeira vez."
+            "note": "Abre o launcher do próprio Lator. Escolha a pasta do jogo nele e use PRE-COMPILE antes da primeira vez.",
+            "down": true
         },
         {
             "id": "kestrel",
@@ -1556,7 +3266,240 @@
             "note": "Roda o motor do Kestrel direto. As opções do Kestrel Launcher (presets, FPS, resolução) não passam por aqui.",
             "saves": [
                 "{portDir}\\data\\7952987A"
-            ]
+            ],
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\data\\7952987A\\controls.ini",
+                    "{portDir}\\bin\\controls.ini"
+                ],
+                "mouse": [
+                    4,
+                    5,
+                    6
+                ],
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Pular",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Recarregar e voltar",
+                        "default": "R",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar e sair do veículo",
+                        "default": "F",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Interagir",
+                        "default": "E",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Agachar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera",
+                        "default": "V",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "M",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Direcional cima",
+                        "default": "Up",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    }
+                ]
+            }
         },
         {
             "id": "limberdev-main",
@@ -1637,7 +3580,244 @@
             "saves": [
                 "%LARP_DATA_DIR%\\7952987A",
                 "%LOCALAPPDATA%\\larp\\data\\7952987A"
-            ]
+            ],
+            "shaderCache": "%LOCALAPPDATA%\\larp\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%LARP_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\larp\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "modern",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Pular",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Recarregar e voltar",
+                        "default": "R",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar e sair do veículo",
+                        "default": "F",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Interagir",
+                        "default": "E",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Agachar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera",
+                        "default": "V",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "M",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Direcional cima",
+                        "default": "Up",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    }
+                ]
+            }
         },
         {
             "id": "tequila",
@@ -1659,7 +3839,8 @@
                     "TEQUILA_"
                 ]
             },
-            "note": "Só para placas AMD (RDNA 2 ou mais nova) no Windows 11. Abre o GameSetup do TEQUILA: escolha a pasta do jogo e use Save & Launch."
+            "note": "Só para placas AMD (RDNA 2 ou mais nova) no Windows 11. Abre o GameSetup do TEQUILA: escolha a pasta do jogo e use Save & Launch.",
+            "down": true
         },
         {
             "id": "larp-nomesh-patch",
@@ -1699,7 +3880,305 @@
                 "fsr",
                 "sdl3"
             ],
-            "runtimeDir": ""
+            "runtimeDir": "",
+            "prepare": {
+                "exe": "vodka-continued.exe",
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "LARP_PRELOAD": "1"
+                },
+                "progress": "none"
+            },
+            "shaderCache": "{portDir}\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "vcrr",
@@ -1758,7 +4237,332 @@
                     "help": "Perfil de console que o port imita. Series S pede menos da placa.",
                     "source": "docs/environment-variables.md L16"
                 }
-            ]
+            ],
+            "prepare": {
+                "exe": "bin/vcrr.exe",
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "VCRR_PRELOAD": "1"
+                },
+                "progress": "none"
+            },
+            "shaderCache": "{portDir}\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\data\\7952987A\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%VCRR_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\vcrr\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "right_stick_up",
+                        "label": "Câmera para cima",
+                        "default": "I",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_down",
+                        "label": "Câmera para baixo",
+                        "default": "K",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_left",
+                        "label": "Câmera para a esquerda",
+                        "default": "J",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_right",
+                        "label": "Câmera para a direita",
+                        "default": "L",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "delphinium",
@@ -1842,7 +4646,8 @@
                     "BOXON_"
                 ]
             },
-            "note": "Só para placas AMD (RDNA 2 ou mais nova) com Vulkan 1.3. Abre o boxon-gui: aponte o executável do jogo nele."
+            "note": "Só para placas AMD (RDNA 2 ou mais nova) com Vulkan 1.3. Abre o boxon-gui: aponte o executável do jogo nele.",
+            "down": true
         },
         {
             "id": "vividia",
@@ -1939,7 +4744,307 @@
             "saves": [
                 "%LEONIDA_DATA_DIR%\\7952987A",
                 "%LOCALAPPDATA%\\leonida\\data\\7952987A"
-            ]
+            ],
+            "prepare": {
+                "exe": "leonida.exe",
+                "args": [
+                    "first-start",
+                    "{gameExe}"
+                ],
+                "env": {
+                    "MANDY_LAUNCHER": "1"
+                },
+                "progress": "atProgress",
+                "duration": "cerca de 30 minutos (de 22 a 92, conforme o PC)."
+            },
+            "shaderCache": "%LOCALAPPDATA%\\leonida\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini",
+                    "%LEONIDA_DATA_DIR%\\7952987A\\controls.ini",
+                    "%LOCALAPPDATA%\\leonida\\data\\7952987A\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "vdl-fsr",
@@ -2011,7 +5116,317 @@
             ],
             "subdir": "legend",
             "launch": {},
-            "note": "NVIDIA RTX ou AMD RX 6000 em diante, 8 GB ou mais. Abre o launcher do próprio Legend."
+            "note": "NVIDIA RTX ou AMD RX 6000 em diante, 8 GB ou mais. Abre o launcher do próprio Legend.",
+            "shaderCache": "%LOCALAPPDATA%\\larp\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "right_stick_up",
+                        "label": "Câmera para cima",
+                        "default": "I",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_down",
+                        "label": "Câmera para baixo",
+                        "default": "K",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_left",
+                        "label": "Câmera para a esquerda",
+                        "default": "J",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_right",
+                        "label": "Câmera para a direita",
+                        "default": "L",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "lnx-xsp",
@@ -2029,7 +5444,167 @@
             ],
             "subdir": "lnx-xsp",
             "launch": {},
-            "note": "Feito para NVIDIA RTX; AMD e Intel não foram testadas. Abre o launcher do próprio LNX-xsp: escolha a pasta do jogo."
+            "note": "Feito para NVIDIA RTX; AMD e Intel não foram testadas. Abre o launcher do próprio LNX-xsp: escolha a pasta do jogo.",
+            "keys": {
+                "format": "lnx",
+                "paths": [
+                    "{portDir}\\bin\\bindings.ini"
+                ],
+                "note": "Vale com \"Mouse and keyboard\" ligado no launcher do port.",
+                "sensitivity": {
+                    "name": "Sensitivity",
+                    "default": 0.045,
+                    "min": 0.005,
+                    "max": 1.0
+                },
+                "invert": "InvertY",
+                "actions": [
+                    {
+                        "id": "MoveUp",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveLeft",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveDown",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "MoveRight",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookUp",
+                        "label": "Olhar para cima",
+                        "default": "I",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookDown",
+                        "label": "Olhar para baixo",
+                        "default": "K",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookLeft",
+                        "label": "Olhar para a esquerda",
+                        "default": "J",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LookRight",
+                        "label": "Olhar para a direita",
+                        "default": "L",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RT",
+                        "label": "Atirar e acelerar (RT)",
+                        "default": "Mouse1",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LT",
+                        "label": "Mirar e frear (LT)",
+                        "default": "Mouse2",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "A",
+                        "label": "Botão A",
+                        "default": "Shift, Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "B",
+                        "label": "Botão B",
+                        "default": "R, Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "X",
+                        "label": "Botão X",
+                        "default": "Space",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Y",
+                        "label": "Botão Y",
+                        "default": "F, E",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LB",
+                        "label": "Botão LB",
+                        "default": "Tab",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RB",
+                        "label": "Botão RB",
+                        "default": "Q",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "LS",
+                        "label": "Clique do analógico esquerdo",
+                        "default": "Ctrl",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "RS",
+                        "label": "Clique do analógico direito",
+                        "default": "Mouse3",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "Menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "View",
+                        "label": "Botão View",
+                        "default": "V",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadUp",
+                        "label": "Direcional cima",
+                        "default": "Up",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadDown",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadLeft",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "DpadRight",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "vice-core",
@@ -2047,7 +5622,293 @@
             ],
             "subdir": "vice-core",
             "launch": {},
-            "note": "Abre o launcher do próprio VICE-CORE."
+            "note": "Abre o launcher do próprio VICE-CORE.",
+            "shaderCache": "%LOCALAPPDATA%\\larp\\cache",
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini"
+                ],
+                "profile": "classic",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveup"
+                        ]
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé",
+                        "aliases": [
+                            "movedown"
+                        ]
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveleft"
+                        ]
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé",
+                        "aliases": [
+                            "moveright"
+                        ]
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Pular e subir",
+                        "default": "Space",
+                        "group": "a pé",
+                        "aliases": [
+                            "a"
+                        ]
+                    },
+                    {
+                        "id": "confirm",
+                        "label": "Confirmar",
+                        "default": "Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Golpe corpo a corpo",
+                        "default": "B",
+                        "group": "a pé",
+                        "aliases": [
+                            "x"
+                        ]
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Agachar e voltar",
+                        "default": "Ctrl",
+                        "group": "a pé",
+                        "aliases": [
+                            "b"
+                        ]
+                    },
+                    {
+                        "id": "cancel",
+                        "label": "Cancelar",
+                        "default": "Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar no veículo e interagir",
+                        "default": "F, E",
+                        "group": "a pé",
+                        "aliases": [
+                            "y"
+                        ]
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Direcional direita (interagir)",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab",
+                        "group": "a pé",
+                        "aliases": [
+                            "lb"
+                        ]
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse3",
+                        "group": "a pé",
+                        "aliases": [
+                            "rb"
+                        ]
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Correr",
+                        "default": "Shift",
+                        "group": "a pé",
+                        "aliases": [
+                            "ls"
+                        ]
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C",
+                        "group": "a pé",
+                        "aliases": [
+                            "rs"
+                        ]
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera e mapa",
+                        "default": "V, M",
+                        "group": "a pé",
+                        "aliases": [
+                            "back",
+                            "select"
+                        ]
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc",
+                        "group": "a pé",
+                        "aliases": [
+                            "start"
+                        ]
+                    },
+                    {
+                        "id": "pause",
+                        "label": "Pausa",
+                        "default": "P",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "map",
+                        "label": "Mapa",
+                        "default": "",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé",
+                        "aliases": [
+                            "rightstickmouse"
+                        ]
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Z",
+                        "group": "a pé",
+                        "aliases": [
+                            "lt"
+                        ]
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "X",
+                        "group": "a pé",
+                        "aliases": [
+                            "rt"
+                        ]
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Celular (direcional cima)",
+                        "default": "Up, T",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadup"
+                        ]
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpaddown"
+                        ]
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadleft"
+                        ]
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right",
+                        "group": "a pé",
+                        "aliases": [
+                            "dpadright"
+                        ]
+                    },
+                    {
+                        "id": "horn",
+                        "label": "Buzina",
+                        "default": "G",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "radio_wheel",
+                        "label": "Rádio e menu do veículo",
+                        "default": "Q",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "headlights",
+                        "label": "Faróis",
+                        "default": "H",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "walk",
+                        "label": "Andar devagar",
+                        "default": "G",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "left_stick_drag",
+                        "label": "Arrastar o analógico esquerdo",
+                        "default": "Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "right_stick_drag",
+                        "label": "Arrastar o analógico direito",
+                        "default": "R, Mouse5",
+                        "group": "a pé"
+                    }
+                ]
+            }
         },
         {
             "id": "kovak",
@@ -2065,7 +5926,17 @@
             ],
             "subdir": "kovak",
             "launch": {},
-            "note": "Em AMD o suporte é experimental. Abre o launcher do próprio Kovak: escolha a pasta do jogo e instale os runtimes recomendados."
+            "note": "Em AMD o suporte é experimental. Abre o launcher do próprio Kovak: escolha a pasta do jogo e instale os runtimes recomendados.",
+            "prepare": {
+                "exe": "kovak.exe",
+                "args": [
+                    "prepare-shaders",
+                    "{gameExe}",
+                    "--pipelines"
+                ],
+                "env": {},
+                "progress": "none"
+            }
         },
         {
             "id": "miamivice",
@@ -2149,7 +6020,235 @@
             "note": "Abre o launcher do próprio DarlingLucia: escolha a pasta do jogo e instale os runtimes na tela Play.",
             "saves": [
                 "{portDir}\\Data\\data\\7952987A"
-            ]
+            ],
+            "keys": {
+                "format": "controls",
+                "paths": [
+                    "{portDir}\\Data\\data\\7952987A\\controls.ini",
+                    "{portDir}\\controls.ini",
+                    "{portDir}\\bin\\controls.ini"
+                ],
+                "profile": "modern",
+                "sensitivity": {
+                    "name": "sensitivity",
+                    "default": 1.0,
+                    "min": 0.05,
+                    "max": 10
+                },
+                "invert": "invert_y",
+                "actions": [
+                    {
+                        "id": "move_up",
+                        "label": "Andar para frente",
+                        "default": "W",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "move_down",
+                        "label": "Andar para trás",
+                        "default": "S",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "move_left",
+                        "label": "Andar para a esquerda",
+                        "default": "A",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "move_right",
+                        "label": "Andar para a direita",
+                        "default": "D",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "sprint",
+                        "label": "Correr",
+                        "default": "Shift, Enter",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "jump",
+                        "label": "Pular",
+                        "default": "Space",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "reload",
+                        "label": "Recarregar e voltar",
+                        "default": "R, Backspace",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "enter_vehicle",
+                        "label": "Entrar e sair do veículo",
+                        "default": "F",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "interact",
+                        "label": "Interagir",
+                        "default": "E",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "cover",
+                        "label": "Proteger-se",
+                        "default": "Q, Mouse5",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "crouch",
+                        "label": "Agachar",
+                        "default": "Ctrl",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "look_behind",
+                        "label": "Olhar para trás",
+                        "default": "C, Mouse3",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "focus",
+                        "label": "Foco",
+                        "default": "CapsLock",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "dpad_up",
+                        "label": "Direcional cima",
+                        "default": "Up, 1",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "dpad_down",
+                        "label": "Direcional baixo",
+                        "default": "Down, 2",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "dpad_left",
+                        "label": "Direcional esquerda",
+                        "default": "Left, 3, WheelUp",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "dpad_right",
+                        "label": "Direcional direita",
+                        "default": "Right, 4, WheelDown",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "view",
+                        "label": "Câmera",
+                        "default": "V",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "menu",
+                        "label": "Menu do jogo",
+                        "default": "Esc, P, M",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "shoot_key",
+                        "label": "Atirar e acelerar",
+                        "default": "Mouse1, X",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "aim_key",
+                        "label": "Mirar e frear",
+                        "default": "Mouse2, Z",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "look_up",
+                        "label": "Olhar para cima",
+                        "default": "I",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "look_down",
+                        "label": "Olhar para baixo",
+                        "default": "K",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "look_left",
+                        "label": "Olhar para a esquerda",
+                        "default": "J",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "look_right",
+                        "label": "Olhar para a direita",
+                        "default": "L",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "weapon_wheel",
+                        "label": "Roda de armas",
+                        "default": "Tab, Mouse4",
+                        "group": "a pé"
+                    },
+                    {
+                        "id": "drive_gas",
+                        "label": "Acelerar",
+                        "default": "W, X",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "drive_brake",
+                        "label": "Frear e dar ré",
+                        "default": "S, Z",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "steer_left",
+                        "label": "Virar à esquerda",
+                        "default": "A",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "steer_right",
+                        "label": "Virar à direita",
+                        "default": "D",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "lean_forward",
+                        "label": "Inclinar para frente",
+                        "default": "Shift",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "lean_back",
+                        "label": "Inclinar para trás",
+                        "default": "Ctrl",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "handbrake",
+                        "label": "Freio de mão",
+                        "default": "Space",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "drive_fire",
+                        "label": "Atirar dirigindo",
+                        "default": "Mouse1",
+                        "group": "veículo"
+                    },
+                    {
+                        "id": "right_stick_mouse",
+                        "label": "Mouse move o analógico direito",
+                        "default": "Alt",
+                        "group": "a pé"
+                    }
+                ]
+            }
         }
     ],
     "blocked": [
