@@ -1,7 +1,7 @@
 {
     "version": 1,
-    "updated": "2026-12-19",
-    "revision": 2026121904,
+    "updated": "2026-12-28",
+    "revision": 2026122801,
     "ports": [
         {
             "id": "vodka",
@@ -1668,11 +1668,12 @@
             "repoId": 1484548713,
             "variants": {
                 "any": {
-                    "asset": "vodka-nomesh-v{version}-win64.zip",
+                    "asset": "-win64.zip",
                     "required": true
                 }
             },
             "exe": [
+                "vodka-continued.exe",
                 "vodka.exe"
             ],
             "subdir": "vodka-legacy",
@@ -1690,7 +1691,15 @@
                     "LARP_SHADER_REPLACE": "{portDir}\\shader-replace"
                 }
             },
-            "note": "Feito para placas mais antigas e de 8 GB. Mantenha as opções de compatibilidade padrão."
+            "note": "Feito para placas mais antigas e de 8 GB. Mantenha as opções de compatibilidade padrão.",
+            "runtimes": [
+                "agility",
+                "dlss",
+                "streamline",
+                "fsr",
+                "sdl3"
+            ],
+            "runtimeDir": ""
         },
         {
             "id": "vcrr",
@@ -1842,7 +1851,7 @@
             "repoId": 1475495595,
             "variants": {
                 "any": {
-                    "asset": "VIvidia-Release-",
+                    "asset": "VIvidia-",
                     "required": true
                 }
             },
@@ -1869,6 +1878,212 @@
                 "%VICTORY_DATA_DIR%\\7952987A",
                 "%LOCALAPPDATA%\\victory\\data\\7952987A"
             ]
+        },
+        {
+            "id": "recompdev-tequila",
+            "name": "Tequila",
+            "repo": "recompdev/tequila",
+            "repoId": 1493139740,
+            "variants": {
+                "any": {
+                    "asset": "tequila-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "tequila-launcher.exe"
+            ],
+            "subdir": "recompdev-tequila",
+            "launch": {},
+            "note": "Feito para NVIDIA RTX; em AMD o suporte ainda é inicial. Abre o launcher do próprio Tequila: escolha a pasta do jogo e instale os runtimes na aba Runtimes."
+        },
+        {
+            "id": "kxr",
+            "name": "KXR",
+            "repo": "AGVibecoder/KXR",
+            "repoId": 1505345522,
+            "variants": {
+                "any": {
+                    "asset": "-Portable.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "KXR.exe"
+            ],
+            "subdir": "kxr",
+            "launch": {},
+            "note": "Sucessor do Kestrel, testado pelo autor só em AMD. Abre o launcher do próprio KXR. Download grande (perto de 800 MB)."
+        },
+        {
+            "id": "mandy",
+            "name": "Mandy",
+            "repo": "MandyFR/mandy",
+            "repoId": 1497054575,
+            "variants": {
+                "any": {
+                    "asset": "mandy-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "mandy-launcher.exe"
+            ],
+            "subdir": "mandy",
+            "launch": {
+                "envPrefixes": [
+                    "LEONIDA_"
+                ]
+            },
+            "note": "Feito para NVIDIA RTX. Abre o launcher do próprio Mandy: recuse a oferta de instalar em C:\\Mandy para o port continuar nesta pasta.",
+            "saves": [
+                "%LEONIDA_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\leonida\\data\\7952987A"
+            ]
+        },
+        {
+            "id": "vdl-fsr",
+            "name": "VDL-FSR",
+            "repo": "HJY-hajiyang/VDL-FSR",
+            "repoId": 1501040884,
+            "variants": {
+                "any": {
+                    "asset": "-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "vdl-fsr-launcher.exe"
+            ],
+            "subdir": "vdl-fsr",
+            "launch": {},
+            "note": "Só para placas AMD. Abre o launcher do próprio VDL-FSR: instale os runtimes na página Runtimes."
+        },
+        {
+            "id": "polka",
+            "name": "Polka",
+            "repo": "polka-port/polka",
+            "repoId": 1498711158,
+            "variants": {
+                "any": {
+                    "asset": "Polka-",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Polka.exe"
+            ],
+            "subdir": "polka",
+            "launch": {},
+            "note": "Só para NVIDIA RTX. Abre o launcher do próprio Polka."
+        },
+        {
+            "id": "vesper",
+            "name": "Vesper",
+            "repo": "monte-alt/vesper",
+            "repoId": 1474955090,
+            "variants": {
+                "any": {
+                    "asset": "-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "VesperLauncher.exe"
+            ],
+            "subdir": "vesper",
+            "launch": {},
+            "note": "Só para placas AMD (RDNA 2 ou mais nova). No Windows 11 23H2, ligue o Modo de Desenvolvedor. Abre o launcher do próprio Vesper: escolha a pasta do jogo em Paths."
+        },
+        {
+            "id": "legend",
+            "name": "Legend",
+            "repo": "fixafail/Legend",
+            "repoId": 1491879316,
+            "variants": {
+                "any": {
+                    "asset": "-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Legend-FAC.exe"
+            ],
+            "subdir": "legend",
+            "launch": {},
+            "note": "NVIDIA RTX ou AMD RX 6000 em diante, 8 GB ou mais. Abre o launcher do próprio Legend."
+        },
+        {
+            "id": "lnx-xsp",
+            "name": "LNX-xsp",
+            "repo": "Linox-IDK/LNX-xsp",
+            "repoId": 1470889559,
+            "variants": {
+                "any": {
+                    "asset": "-windows-x64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "LNX-xsp.exe"
+            ],
+            "subdir": "lnx-xsp",
+            "launch": {},
+            "note": "Feito para NVIDIA RTX; AMD e Intel não foram testadas. Abre o launcher do próprio LNX-xsp: escolha a pasta do jogo."
+        },
+        {
+            "id": "vice-core",
+            "name": "VICE-CORE",
+            "repo": "Hdpjiax/VICE-CORE",
+            "repoId": 1490729088,
+            "variants": {
+                "any": {
+                    "asset": "VICE-CORE-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "ViceCore.exe"
+            ],
+            "subdir": "vice-core",
+            "launch": {},
+            "note": "Abre o launcher do próprio VICE-CORE."
+        },
+        {
+            "id": "kovak",
+            "name": "Kovak",
+            "repo": "Diegodevcpp/Kovak",
+            "repoId": 1497195845,
+            "variants": {
+                "any": {
+                    "asset": "kovak-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "kovak-launcher.exe"
+            ],
+            "subdir": "kovak",
+            "launch": {},
+            "note": "Em AMD o suporte é experimental. Abre o launcher do próprio Kovak: escolha a pasta do jogo e instale os runtimes recomendados."
+        },
+        {
+            "id": "miamivice",
+            "name": "MiamiVice",
+            "repo": "arshiatxd/miamiVice",
+            "repoId": 1475098484,
+            "variants": {
+                "any": {
+                    "asset": "-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "MiamiVice.exe"
+            ],
+            "subdir": "miamivice",
+            "launch": {},
+            "note": "Abre o launcher do próprio MiamiVice."
         }
     ],
     "blocked": [
