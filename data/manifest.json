@@ -1,7 +1,7 @@
 {
     "version": 1,
     "updated": "2026-12-28",
-    "revision": 2026122801,
+    "revision": 2026122802,
     "ports": [
         {
             "id": "vodka",
@@ -2084,6 +2084,31 @@
             "subdir": "miamivice",
             "launch": {},
             "note": "Abre o launcher do próprio MiamiVice."
+        },
+        {
+            "id": "darlinglucia",
+            "name": "DarlingLucia",
+            "repo": "Praisser/DarlingLucia",
+            "repoId": 1478982721,
+            "variants": {
+                "any": {
+                    "asset": "-Portable.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "DarlingLucia Launcher.exe"
+            ],
+            "subdir": "darlinglucia",
+            "launch": {
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "note": "Abre o launcher do próprio DarlingLucia: escolha a pasta do jogo e instale os runtimes na tela Play.",
+            "saves": [
+                "{portDir}\\Data\\data\\7952987A"
+            ]
         }
     ],
     "blocked": [
